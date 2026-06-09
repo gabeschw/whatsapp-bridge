@@ -244,18 +244,6 @@ CREATE TABLE calls (
 );
 ```
 
-### Caveats
-
-- **Outbound calls are not captured.** WhatsApp's primary device handles
-  calls it initiates without notifying linked devices, so the bridge never
-  sees an event for them.
-- **Call results only reflect what the bridge saw.** If the bridge is
-  offline when a call happens, the events are lost.
-- **1:1 calls default to `call_type='voice'`.** `CallOffer` events don't
-  expose media type directly (it's buried in the binary call data). Group
-  calls via `CallOfferNotice` include a `Media` field and are recorded
-  accurately as voice or video.
-
 ## Development
 
 ### Building
