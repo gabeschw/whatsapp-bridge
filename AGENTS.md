@@ -57,6 +57,7 @@ Two SQLite DBs under `store/` (gitignored):
 - **Media files** are stored at `store/{chat_jid}/{timestamp}-{messageID}.{ext}`. Don't hand-construct these paths — use `/api/download` endpoint.
 - **`inserted_at`** column on messages table tracks when each row was first inserted. Updated only from `CURRENT_TIMESTAMP` on INSERT; never overwritten.
 - **WAL mode** IS set on the SQLite connection strings (`_journal_mode=WAL` on both `whatsapp.db` and `messages.db`). This differs from the original monorepo, which uses basic journaling.
+- **Every upstream sync re-drops the batch-mode work.** The sync procedure (`git checkout upstream/main -- whatsapp-bridge/`) replaces the whole directory with upstream's tree, which has no batch mode / `inserted_at` / WAL. Rebasing `custom` then re-ports those features onto the new code. Upstream now includes reaction support and the group-sender fix (with its own tests), so only batch mode, `inserted_at`, WAL, and `idx_messages_sender` need re-applying. Expect conflicts whenever upstream touches `main()` or the connection manager; keep the batch-mode flow (`main.go:3315-3386`) and webhook-skip guard (`main.go:2264`) in mind when resolving. If this churn becomes a problem, consider keeping the batch-mode delta in a separate file or a patch applied after each sync.
 
 ## Env vars
 
