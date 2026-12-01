@@ -56,7 +56,7 @@ Two SQLite DBs under `store/` (gitignored):
 - **Batch mode** (`--batch` flag) connects, collects messages until idle, then exits. Used by `sync_and_report`.
 - **Media files** are stored at `store/{chat_jid}/{timestamp}-{messageID}.{ext}`. Don't hand-construct these paths — use `/api/download` endpoint.
 - **`inserted_at`** column on messages table tracks when each row was first inserted. Updated only from `CURRENT_TIMESTAMP` on INSERT; never overwritten.
-- **WAL mode** is NOT set on the SQLite connection strings (unlike the original monorepo). Both DBs use basic journaling.
+- **WAL mode** IS set on the SQLite connection strings (`_journal_mode=WAL` on both `whatsapp.db` and `messages.db`). This differs from the original monorepo, which uses basic journaling.
 
 ## Env vars
 
